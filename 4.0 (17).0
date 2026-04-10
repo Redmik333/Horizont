@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <link href="https://media.base44.com/images/public/69d4f6465398ec8cf424e1bc/80f897575_logo.png" rel="icon" type="image/svg+xml"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <title>
+   Empire Real Estate
+  </title>
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+  <script crossorigin="" src="/assets/index-OZW4UQwX.js" type="module">
+  </script>
+  <link crossorigin="" href="/assets/index-nihqqPNZ.css" rel="stylesheet"/>
+  <script type="module">
+   if (window.self === window.top) {
+  let lastPath = "";
+  function getPageNameFromPath(path) {
+    const segments = path.split("/").filter(Boolean);
+    return segments[0] || null;
+  }
+  function trackPageView() {
+    const path = window.location.pathname;
+    if (path === lastPath) return;
+    lastPath = path;
+    const pageName = getPageNameFromPath(path) || "home";
+    const appId = "69d4f6465398ec8cf424e1bc";
+    if (!appId) return;
+    fetch(`/app-logs/${appId}/log-user-in-app/${pageName}`, {
+      method: "POST",
+    }).catch(() => {});
+  }
+  const originalPushState = history.pushState.bind(history);
+  history.pushState = function (...args) {
+    originalPushState(...args);
+    trackPageView();
+  };
+  const originalReplaceState = history.replaceState.bind(history);
+  history.replaceState = function (...args) {
+    originalReplaceState(...args);
+    trackPageView();
+  };
+  window.addEventListener("popstate", trackPageView);
+  trackPageView();
+}
+  </script>
+  <meta content="An exclusive, architectural sanctuary in the 72nd district, where elite design meets the serene permanence of nature." name="description"/>
+  <meta content="Empire Real Estate" property="og:title"/>
+  <meta content="An exclusive, architectural sanctuary in the 72nd district, where elite design meets the serene permanence of nature." property="og:description"/>
+  <meta content="https://media.base44.com/images/public/69d4f6465398ec8cf424e1bc/80f897575_logo.png/v1/fill/w_1200,h_630/80f897575_logo.png" property="og:image"/>
+  <meta content="https://gorizont-emperia.base44.app" property="og:url"/>
+  <meta content="website" property="og:type"/>
+  <meta content="Empire Real Estate" property="og:site_name"/>
+  <meta content="Empire Real Estate" name="twitter:title"/>
+  <meta content="An exclusive, architectural sanctuary in the 72nd district, where elite design meets the serene permanence of nature." name="twitter:description"/>
+  <meta content="https://media.base44.com/images/public/69d4f6465398ec8cf424e1bc/80f897575_logo.png/v1/fill/w_1200,h_630/80f897575_logo.png" name="twitter:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="https://gorizont-emperia.base44.app" name="twitter:url"/>
+  <meta content="yes" name="mobile-web-app-capable"/>
+  <meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="Empire Real Estate" name="apple-mobile-web-app-title"/>
+  <link href="https://gorizont-emperia.base44.app" rel="canonical"/>
+ </head>
+ <body>
+  <div id="root">
+  </div>
+ </body>
+</html>
